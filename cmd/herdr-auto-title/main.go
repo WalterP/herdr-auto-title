@@ -90,11 +90,7 @@ func runDesktop(ctx context.Context) error {
 		return err
 	}
 
-	offerCtx, stopOffers := context.WithCancel(ctx)
-	defer stopOffers()
-
-	go client.OfferReleases(offerCtx, log, version, app.ReleasePath())
-
+	// herdrMod fork: no daily release check, so the service makes no network call.
 	app.Serve(ctx, cfg.ForDesktop(), log, client)
 
 	return nil
